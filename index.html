@@ -148,7 +148,13 @@
                     <h3 class="font-bold text-purple-400 mb-1 flex items-center gap-2">
                         <i class="fa-solid fa-bullseye"></i> Het Doel
                     </h3>
-                    <p>Alle spelers krijgen hetzelfde geheime woord te zien, behalve de <strong>Imposter(s)</strong>. De burgers moeten de imposter(s) ontmaskeren. De imposter moet onopgemerkt blijven en proberen het woord te raden!</p>
+                    <p>Alle spelers krijgen hetzelfde geheime woord (met plaatje!) te zien, behalve de <strong>Imposter(s)</strong>. De burgers moeten de imposter(s) ontmaskeren. De imposter moet onopgemerkt blijven en proberen het woord te raden!</p>
+                </div>
+                <div class="bg-zinc-900/80 p-3.5 rounded-2xl border border-zinc-800">
+                    <h3 class="font-bold text-emerald-400 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-child-reaching"></i> Makkelijk (Kids) & Voorlezen
+                    </h3>
+                    <p>Spelen er jonge kinderen mee? Zet het niveau op <strong>Makkelijk (Kids)</strong> voor korte, herkenbare woorden. Op elke omgedraaide kaart staat een <strong>groot plaatje</strong> en een knop <strong>Lees voor</strong> die het woord of de rol in het Nederlands uitspreekt.</p>
                 </div>
                 <div class="bg-zinc-900/80 p-3.5 rounded-2xl border border-zinc-800">
                     <h3 class="font-bold text-cyan-400 mb-1 flex items-center gap-2">
@@ -163,7 +169,7 @@
                     <p>Als de timer afloopt (of als jullie klaar zijn met praten), stemt iedereen op wie zij denken dat de imposter is. Daarna kun je op de knop <strong>Onthul Imposters & Woord</strong> tikken om te zien wie er gelijk had.</p>
                 </div>
                 <div class="bg-zinc-900/80 p-3.5 rounded-2xl border border-zinc-800">
-                    <h3 class="font-bold text-emerald-400 mb-1 flex items-center gap-2">
+                    <h3 class="font-bold text-amber-400 mb-1 flex items-center gap-2">
                         <i class="fa-solid fa-users"></i> Meerdere Imposters
                     </h3>
                     <p>Speel je met 2 of 3 imposters? Dan zien de imposters op hun eigen geheime rolkaart direct de naam van hun <strong>mede-imposter(s)</strong>. Ze mogen elkaar helpen tijdens het bluffen!</p>
@@ -194,7 +200,7 @@
                     <h3 class="font-bold text-purple-300">Wil je iedereen op zijn eigen telefoon?</h3>
                     <p>Daarvoor hebben de telefoons een gezamenlijke internetverbinding/database nodig die de rollen live synchroniseert. Zonder server kunnen verschillende telefoons elkaars scherm niet zien.</p>
                 </div>
-                <p class="text-xs text-zinc-400">Tip: Geef de telefoon gewoon even rond bij de rolverdeling—zodra iedereen zijn rol heeft gezien, leg je hem op tafel voor de timer!</p>
+                <p class="text-xs text-zinc-400">Tip: Geef de telefoon gewoon even rond bij de rolverdeling—zodra iedereen zijn rol heeft gezien (of laten voorlezen), leg je hem op tafel voor de timer!</p>
             </div>
             <div class="p-4 border-t border-zinc-800 bg-zinc-900/50">
                 <button onclick="app.closeMultiInfo()" class="w-full py-3.5 rounded-2xl font-bold bg-zinc-800 hover:bg-zinc-700 text-white btn-press">
@@ -230,60 +236,131 @@
     <!-- Volledig lokale & directe JavaScript logica (GEEN Firebase / GEEN laadscherm) -->
     <script>
         // ==========================================
-        // 1. NEDERLANDSE WOORDENLIJST (~30 per categorie)
+        // 1. WOORDENLIJSTEN MET EMOJI-ILLUSTRATIES
         // ==========================================
-        const WORD_LIST = {
+
+        // Normale woordenlijst (7 categorieën)
+        const NORMAL_WORDS = {
             "Dieren": [
-                "Olifant", "Giraffe", "Pinguïn", "Kangoeroe", "Dolfijn", "Leeuw", "Tijger", "IJsbeer",
-                "Krokodil", "Chimpansee", "Panda", "Flamingo", "Schildpad", "Octopus", "Kameleon",
-                "Egel", "Vleermuis", "Uil", "Adelaar", "Koala", "Neushoorn", "Nijlpaard", "Zebra",
-                "Cheetah", "Wasbeer", "Otter", "Kwal", "Walvis", "Hamerhaai", "Pauw"
+                { word: "Olifant", icon: "🐘" }, { word: "Giraffe", icon: "🦒" }, { word: "Pinguïn", icon: "🐧" },
+                { word: "Kangoeroe", icon: "🦘" }, { word: "Dolfijn", icon: "🐬" }, { word: "Leeuw", icon: "🦁" },
+                { word: "Tijger", icon: "🐅" }, { word: "IJsbeer", icon: "🐻‍❄️" }, { word: "Krokodil", icon: "🐊" },
+                { word: "Chimpansee", icon: "🐒" }, { word: "Panda", icon: "🐼" }, { word: "Flamingo", icon: "🦩" },
+                { word: "Schildpad", icon: "🐢" }, { word: "Octopus", icon: "🐙" }, { word: "Kameleon", icon: "🦎" },
+                { word: "Egel", icon: "🦔" }, { word: "Vleermuis", icon: "🦇" }, { word: "Uil", icon: "🦉" },
+                { word: "Adelaar", icon: "🦅" }, { word: "Koala", icon: "🐨" }, { word: "Neushoorn", icon: "🦏" },
+                { word: "Nijlpaard", icon: "🦛" }, { word: "Zebra", icon: "🦓" }, { word: "Cheetah", icon: "🐆" },
+                { word: "Wasbeer", icon: "🦝" }, { word: "Otter", icon: "🦦" }, { word: "Kwal", icon: "🪼" },
+                { word: "Walvis", icon: "🐋" }, { word: "Haai", icon: "🦈" }, { word: "Pauw", icon: "🦚" }
             ],
             "Eten & Drinken": [
-                "Pizza", "Sushi", "Pannenkoek", "Stroopwafel", "Bitterbal", "Kapsalon", "Lasagne",
-                "Hamburger", "Friet", "Taco", "Croissant", "Appeltaart", "Tiramisu", "Chocolademelk",
-                "Cappuccino", "Smoothie", "Milkshake", "Avocado", "Watermeloen", "Aardbei", "Knoflook",
-                "Pindakaas", "Hagelslag", "Rookworst", "Stamppot", "Poffertjes", "Donut", "Ramen",
-                "Nacho's", "Spaghetti"
+                { word: "Pizza", icon: "🍕" }, { word: "Sushi", icon: "🍣" }, { word: "Pannenkoek", icon: "🥞" },
+                { word: "Stroopwafel", icon: "🧇" }, { word: "Bitterbal", icon: "🧆" }, { word: "Kapsalon", icon: "🍟" },
+                { word: "Lasagne", icon: "🍝" }, { word: "Hamburger", icon: "🍔" }, { word: "Friet", icon: "🍟" },
+                { word: "Taco", icon: "🌮" }, { word: "Croissant", icon: "🥐" }, { word: "Appeltaart", icon: "🥧" },
+                { word: "Tiramisu", icon: "🍰" }, { word: "Chocolademelk", icon: "☕" }, { word: "Cappuccino", icon: "☕" },
+                { word: "Smoothie", icon: "🥤" }, { word: "Milkshake", icon: "🥛" }, { word: "Avocado", icon: "🥑" },
+                { word: "Watermeloen", icon: "🍉" }, { word: "Aardbei", icon: "🍓" }, { word: "Knoflook", icon: "🧄" },
+                { word: "Pindakaas", icon: "🥜" }, { word: "Hagelslag", icon: "🍫" }, { word: "Rookworst", icon: "🌭" },
+                { word: "Stamppot", icon: "🍲" }, { word: "Poffertjes", icon: "🥞" }, { word: "Donut", icon: "🍩" },
+                { word: "Ramen", icon: "🍜" }, { word: "Nacho's", icon: "🧀" }, { word: "Spaghetti", icon: "🍝" }
             ],
             "Beroepen": [
-                "Brandweerman", "Piloot", "Chirurg", "Astronaut", "Chef-kok", "Politieagent",
-                "Tandarts", "Architect", "Advocaat", "Journalist", "Fotograaf", "Dj", "Bakker",
-                "Kapper", "Dierenarts", "Loodgieter", "Elektricien", "Docent", "Tatoeëerder",
-                "Imker", "Stuntman", "Acteur", "Scheidsrechter", "Rechter", "Boer", "Barista",
-                "Verpleegkundige", "Goochelaar", "Automonteur", "Bibliothecaris"
+                { word: "Brandweerman", icon: "👨‍🚒" }, { word: "Piloot", icon: "👨‍✈️" }, { word: "Chirurg", icon: "👨‍⚕️" },
+                { word: "Astronaut", icon: "👨‍🚀" }, { word: "Chef-kok", icon: "👨‍🍳" }, { word: "Politieagent", icon: "👮" },
+                { word: "Tandarts", icon: "🦷" }, { word: "Architect", icon: "📐" }, { word: "Advocaat", icon: "⚖️" },
+                { word: "Journalist", icon: "📰" }, { word: "Fotograaf", icon: "📸" }, { word: "Dj", icon: "🎧" },
+                { word: "Bakker", icon: "🥖" }, { word: "Kapper", icon: "💇" }, { word: "Dierenarts", icon: "🐾" },
+                { word: "Loodgieter", icon: "🔧" }, { word: "Elektricien", icon: "⚡" }, { word: "Docent", icon: "👨‍🏫" },
+                { word: "Tatoeëerder", icon: "🖋️" }, { word: "Imker", icon: "🐝" }, { word: "Stuntman", icon: "🤸" },
+                { word: "Acteur", icon: "🎭" }, { word: "Scheidsrechter", icon: "🏁" }, { word: "Rechter", icon: "👨‍⚖️" },
+                { word: "Boer", icon: "👨‍🌾" }, { word: "Barista", icon: "☕" }, { word: "Verpleegkundige", icon: "👩‍⚕️" },
+                { word: "Goochelaar", icon: "🎩" }, { word: "Automonteur", icon: "🚗" }, { word: "Bibliothecaris", icon: "📚" }
             ],
             "Vakantielanden": [
-                "Spanje", "Italië", "Frankrijk", "Griekenland", "Japan", "Australië", "Thailand",
-                "Verenigde Staten", "Portugal", "Kroatië", "Zwitserland", "Noorwegen", "IJsland",
-                "Egypte", "Marokko", "Brazilië", "Mexico", "Canada", "Indonesië", "Zuid-Afrika",
-                "Oostenrijk", "Turkije", "Duitsland", "Engeland", "Schotland", "Ierland", "Zweden",
-                "Vietnam", "Nieuw-Zeeland", "Curaçao"
+                { word: "Spanje", icon: "🇪🇸" }, { word: "Italië", icon: "🇮🇹" }, { word: "Frankrijk", icon: "🇫🇷" },
+                { word: "Griekenland", icon: "🇬🇷" }, { word: "Japan", icon: "🇯🇵" }, { word: "Australië", icon: "🇦🇺" },
+                { word: "Thailand", icon: "🇹🇭" }, { word: "Verenigde Staten", icon: "🇺🇸" }, { word: "Portugal", icon: "🇵🇹" },
+                { word: "Kroatië", icon: "🇭🇷" }, { word: "Zwitserland", icon: "🇨🇭" }, { word: "Noorwegen", icon: "🇳🇴" },
+                { word: "IJsland", icon: "🇮🇸" }, { word: "Egypte", icon: "🇪🇬" }, { word: "Marokko", icon: "🇲🇦" },
+                { word: "Brazilië", icon: "🇧🇷" }, { word: "Mexico", icon: "🇲🇽" }, { word: "Canada", icon: "🇨🇦" },
+                { word: "Indonesië", icon: "🇮🇩" }, { word: "Zuid-Afrika", icon: "🇿🇦" }, { word: "Oostenrijk", icon: "🇦🇹" },
+                { word: "Turkije", icon: "🇹🇷" }, { word: "Duitsland", icon: "🇩🇪" }, { word: "Engeland", icon: "🇬🇧" },
+                { word: "Schotland", icon: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" }, { word: "Ierland", icon: "🇮🇪" }, { word: "Zweden", icon: "🇸🇪" },
+                { word: "Vietnam", icon: "🇻🇳" }, { word: "Nieuw-Zeeland", icon: "🇳🇿" }, { word: "Curaçao", icon: "🇨🇼" }
             ],
             "Sport": [
-                "Voetbal", "Tennis", "Basketbal", "Zwemmen", "Schaatsen", "Wielrennen", "Volleybal",
-                "Hockey", "Formule 1", "Boksen", "Kickboksen", "Darten", "Golf", "Padel", "Skiën",
-                "Snowboarden", "Surfen", "Klimmen", "Turnen", "Atletiek", "Badminton", "Tafeltennis",
-                "Rugby", "Honkbal", "Paardrijden", "Boogschieten", "Roeien", "Judo", "Karate", "Fitness"
+                { word: "Voetbal", icon: "⚽" }, { word: "Tennis", icon: "🎾" }, { word: "Basketbal", icon: "🏀" },
+                { word: "Zwemmen", icon: "🏊" }, { word: "Schaatsen", icon: "⛸️" }, { word: "Wielrennen", icon: "🚴" },
+                { word: "Volleybal", icon: "🏐" }, { word: "Hockey", icon: "🏑" }, { word: "Formule 1", icon: "🏎️" },
+                { word: "Boksen", icon: "🥊" }, { word: "Kickboksen", icon: "🥊" }, { word: "Darten", icon: "🎯" },
+                { word: "Golf", icon: "⛳" }, { word: "Padel", icon: "🎾" }, { word: "Skiën", icon: "⛷️" },
+                { word: "Snowboarden", icon: "🏂" }, { word: "Surfen", icon: "🏄" }, { word: "Klimmen", icon: "🧗" },
+                { word: "Turnen", icon: "🤸" }, { word: "Atletiek", icon: "🏃" }, { word: "Badminton", icon: "🏸" },
+                { word: "Tafeltennis", icon: "🏓" }, { word: "Rugby", icon: "🏉" }, { word: "Honkbal", icon: "⚾" },
+                { word: "Paardrijden", icon: "🏇" }, { word: "Boogschieten", icon: "🏹" }, { word: "Roeien", icon: "🚣" },
+                { word: "Judo", icon: "🥋" }, { word: "Karate", icon: "🥋" }, { word: "Fitness", icon: "🏋️" }
             ],
             "Film & TV": [
-                "Harry Potter", "Star Wars", "De Leeuwenkoning", "Titanic", "Avatar", "Batman",
-                "Spider-Man", "James Bond", "Spongebob", "Shrek", "Frozen", "Jurassic Park",
-                "Stranger Things", "Friends", "The Office", "Breaking Bad", "La Casa de Papel",
-                "Expeditie Robinson", "Wie is de Mol?", "The Matrix", "Inception", "Toy Story",
-                "Finding Nemo", "Pirates of the Caribbean", "The Avengers", "Peaky Blinders",
-                "Game of Thrones", "Pokémon", "De Simpsons", "GTST"
+                { word: "Harry Potter", icon: "⚡" }, { word: "Star Wars", icon: "🌌" }, { word: "De Leeuwenkoning", icon: "🦁" },
+                { word: "Titanic", icon: "🚢" }, { word: "Avatar", icon: "🔵" }, { word: "Batman", icon: "🦇" },
+                { word: "Spider-Man", icon: "🕷️" }, { word: "James Bond", icon: "🕵️" }, { word: "Spongebob", icon: "🧽" },
+                { word: "Shrek", icon: "👹" }, { word: "Frozen", icon: "❄️" }, { word: "Jurassic Park", icon: "🦖" },
+                { word: "Stranger Things", icon: "🔦" }, { word: "Friends", icon: "☕" }, { word: "The Office", icon: "📎" },
+                { word: "Breaking Bad", icon: "🧪" }, { word: "La Casa de Papel", icon: "🎭" }, { word: "Expeditie Robinson", icon: "🏝️" },
+                { word: "Wie is de Mol?", icon: "🐾" }, { word: "The Matrix", icon: "💊" }, { word: "Inception", icon: "🌀" },
+                { word: "Toy Story", icon: "🤠" }, { word: "Finding Nemo", icon: "🐠" }, { word: "Pirates of the Caribbean", icon: "🏴‍☠️" },
+                { word: "The Avengers", icon: "🛡️" }, { word: "Peaky Blinders", icon: "🧢" }, { word: "Game of Thrones", icon: "🐉" },
+                { word: "Pokémon", icon: "⚡" }, { word: "De Simpsons", icon: "🍩" }, { word: "GTST", icon: "📺" }
             ],
             "Voorwerpen": [
-                "Tandenborstel", "Stofzuiger", "Magnetron", "Paraplu", "Koptelefoon", "Zonnebril",
-                "Gitaar", "Kompas", "Verrekijker", "Föhn", "Broodrooster", "Koffiezetapparaat",
-                "Hamer", "Schaar", "Nietmachine", "Spiegel", "Wekker", "Zaklamp", "Thermometer",
-                "Rekenmachine", "Gereedschapskist", "Koffer", "Skateboard", "Wasmachine",
-                "Televisie", "Laptop", "Sleutelbos", "Portemonnee", "Flesopener", "Waterkoker"
+                { word: "Tandenborstel", icon: "🪥" }, { word: "Stofzuiger", icon: "🧹" }, { word: "Magnetron", icon: "🎛️" },
+                { word: "Paraplu", icon: "☂️" }, { word: "Koptelefoon", icon: "🎧" }, { word: "Zonnebril", icon: "🕶️" },
+                { word: "Gitaar", icon: "🎸" }, { word: "Kompas", icon: "🧭" }, { word: "Verrekijker", icon: "🔭" },
+                { word: "Föhn", icon: "💨" }, { word: "Broodrooster", icon: "🍞" }, { word: "Koffiezetapparaat", icon: "☕" },
+                { word: "Hamer", icon: "🔨" }, { word: "Schaar", icon: "✂️" }, { word: "Nietmachine", icon: "📎" },
+                { word: "Spiegel", icon: "🪞" }, { word: "Wekker", icon: "⏰" }, { word: "Zaklamp", icon: "🔦" },
+                { word: "Thermometer", icon: "🌡️" }, { word: "Rekenmachine", icon: "🧮" }, { word: "Gereedschapskist", icon: "🧰" },
+                { word: "Koffer", icon: "🧳" }, { word: "Skateboard", icon: "🛹" }, { word: "Wasmachine", icon: "🧺" },
+                { word: "Televisie", icon: "📺" }, { word: "Laptop", icon: "💻" }, { word: "Sleutelbos", icon: "🔑" },
+                { word: "Portemonnee", icon: "👛" }, { word: "Flesopener", icon: "🍾" }, { word: "Waterkoker", icon: "🫖" }
             ]
         };
 
-        const CATEGORIES = ["Alles / Mix", ...Object.keys(WORD_LIST)];
+        // Makkelijke (Kids) woordenlijst — korte, herkenbare woorden voor jonge kinderen
+        const KIDS_WORDS = {
+            "Dieren": [
+                { word: "Kat", icon: "🐱" }, { word: "Hond", icon: "🐶" }, { word: "Leeuw", icon: "🦁" },
+                { word: "Aap", icon: "🐵" }, { word: "Olifant", icon: "🐘" }, { word: "Vis", icon: "🐟" },
+                { word: "Koe", icon: "🐮" }, { word: "Varken", icon: "🐷" }, { word: "Kip", icon: "🐔" },
+                { word: "Eend", icon: "🦆" }, { word: "Kikker", icon: "🐸" }, { word: "Konijn", icon: "🐰" },
+                { word: "Beer", icon: "🐻" }, { word: "Paard", icon: "🐴" }, { word: "Schaap", icon: "🐑" },
+                { word: "Vlinder", icon: "🦋" }, { word: "Bij", icon: "🐝" }, { word: "Slak", icon: "🐌" },
+                { word: "Slang", icon: "🐍" }, { word: "Vogel", icon: "🐦" }
+            ],
+            "Eten & Drinken": [
+                { word: "Appel", icon: "🍎" }, { word: "Banaan", icon: "🍌" }, { word: "Pizza", icon: "🍕" },
+                { word: "IJsje", icon: "🍦" }, { word: "Brood", icon: "🍞" }, { word: "Kaas", icon: "🧀" },
+                { word: "Ei", icon: "🥚" }, { word: "Koekje", icon: "🍪" }, { word: "Taart", icon: "🎂" },
+                { word: "Melk", icon: "🥛" }, { word: "Water", icon: "💧" }, { word: "Aardbei", icon: "🍓" },
+                { word: "Peer", icon: "🍐" }, { word: "Wortel", icon: "🥕" }, { word: "Friet", icon: "🍟" },
+                { word: "Snoep", icon: "🍬" }
+            ],
+            "Spullen & Spel": [
+                { word: "Fiets", icon: "🚲" }, { word: "Auto", icon: "🚗" }, { word: "Bal", icon: "⚽" },
+                { word: "Bed", icon: "🛏️" }, { word: "Huis", icon: "🏠" }, { word: "Boek", icon: "BOOK" === "" ? "📖" : "📖" },
+                { word: "Pop", icon: "🪆" }, { word: "Trein", icon: "🚂" }, { word: "Boot", icon: "⛵" },
+                { word: "Vliegtuig", icon: "✈️" }, { word: "Bus", icon: "🚌" }, { word: "Stoel", icon: "🪑" },
+                { word: "Schoen", icon: "👟" }, { word: "Bril", icon: "👓" }, { word: "Klok", icon: "⏰" },
+                { word: "Sleutel", icon: "🔑" }
+            ],
+            "Natuur": [
+                { word: "Zon", icon: "☀️" }, { word: "Maan", icon: "🌙" }, { word: "Ster", icon: "⭐" },
+                { word: "Boom", icon: "🌳" }, { word: "Bloem", icon: "🌸" }, { word: "Wolk", icon: "☁️" },
+                { word: "Regen", icon: "🌧️" }, { word: "Sneeuw", icon: "❄️" }, { word: "Vuur", icon: "🔥" },
+                { word: "Regenboog", icon: "🌈" }, { word: "Strand", icon: "🏖️" }, { word: "Berg", icon: "⛰️" }
+            ]
+        };
 
         // ==========================================
         // 2. APP STATE & HELPERS
@@ -292,12 +369,13 @@
             screen: 'HOME', // HOME, SETUP, REVEAL, PLAYING, RESULT
             players: ['Lisa', 'Bram', 'Sanne', 'Daan', 'Emma'],
             settings: {
+                difficulty: 'normal', // 'normal' | 'kids'
                 imposterCount: 'random', // 'random', 1, 2, 3
                 category: 'Alles / Mix',
                 showHintToImposter: true,
                 timerMinutes: 3
             },
-            game: null, // { word, category, imposters: [indices], starterIndex, currentRevealIndex, cardRevealed, hasBeenSeen }
+            game: null, // { word, icon, category, imposters: [indices], starterIndex, currentRevealIndex, cardRevealed, hasBeenSeen }
             timerInterval: null,
             remainingSeconds: 180,
             timerRunning: false
@@ -307,26 +385,33 @@
         const homeNavBtn = document.getElementById('btn-home-nav');
         const headerSpacer = document.getElementById('header-spacer');
 
+        function getActiveWordList() {
+            return state.settings.difficulty === 'kids' ? KIDS_WORDS : NORMAL_WORDS;
+        }
+
+        function getActiveCategories() {
+            return ['Alles / Mix', ...Object.keys(getActiveWordList())];
+        }
+
         function pickRandomWord(selectedCategory) {
+            const list = getActiveWordList();
             let category = selectedCategory;
-            if (category === 'Alles / Mix') {
-                const keys = Object.keys(WORD_LIST);
+            if (category === 'Alles / Mix' || !list[category]) {
+                const keys = Object.keys(list);
                 category = keys[Math.floor(Math.random() * keys.length)];
             }
-            const words = WORD_LIST[category] || WORD_LIST['Dieren'];
-            const word = words[Math.floor(Math.random() * words.length)];
-            return { word, category };
+            const words = list[category];
+            const entry = words[Math.floor(Math.random() * words.length)];
+            return { word: entry.word, icon: entry.icon, category };
         }
 
         function pickImposters(playerCount, imposterSetting) {
             let count = 1;
             if (imposterSetting === 'random') {
                 if (playerCount >= 7) {
-                    // Vanaf 7+ spelers: kans op 1, 2 of 3 imposters
                     const roll = Math.random();
                     count = roll < 0.35 ? 1 : (roll < 0.75 ? 2 : 3);
                 } else if (playerCount >= 5) {
-                    // Vanaf 5 spelers: kans op 1 of 2 imposters
                     count = Math.random() < 0.55 ? 1 : 2;
                 } else {
                     count = 1;
@@ -334,7 +419,6 @@
             } else {
                 count = parseInt(imposterSetting, 10) || 1;
             }
-            // Nooit meer imposters dan (aantal spelers - 1)
             count = Math.min(count, Math.max(1, playerCount - 1));
             const indices = Array.from({ length: playerCount }, (_, i) => i);
             for (let i = indices.length - 1; i > 0; i--) {
@@ -358,6 +442,41 @@
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
+        }
+
+        // Voorleesfunctie (Text-to-Speech in het Nederlands)
+        function speakText(text) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast("Voorlezen wordt niet ondersteund op dit apparaat.", "error");
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.92; // Iets rustiger voor kinderen
+                utterance.pitch = 1.0;
+
+                // Probeer een Nederlandse stem te kiezen als die beschikbaar is
+                const voices = window.speechSynthesis.getVoices();
+                const dutchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('nl'));
+                if (dutchVoice) {
+                    utterance.voice = dutchVoice;
+                }
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                showToast("Kon niet voorlezen op dit apparaat.", "error");
+            }
+        }
+
+        function stopSpeaking() {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {
+                // Stil negeren
+            }
         }
 
         let toastTimeout = null;
@@ -452,6 +571,7 @@
 
         function renderHome() {
             stopTimer();
+            stopSpeaking();
             container.innerHTML = `
                 <div class="flex-1 flex flex-col justify-center gap-6 py-4">
                     <div class="text-center space-y-3 mb-2">
@@ -463,7 +583,6 @@
                     </div>
 
                     <div class="space-y-4">
-                        <!-- Hoofdmodus: Op 1 telefoon -->
                         <button onclick="app.goSetup()" class="w-full text-left neon-card rounded-3xl p-5 border border-purple-500/40 glow-purple hover:border-purple-400/80 transition-all btn-press">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3.5">
@@ -472,14 +591,13 @@
                                     </div>
                                     <div>
                                         <h2 class="font-extrabold text-lg text-white leading-tight">Op 1 telefoon (Doorgeven)</h2>
-                                        <p class="text-xs text-zinc-400 mt-0.5">Werkt direct & offline • 3 t/m 20 spelers</p>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Met plaatjes & voorlezen • 3 t/m 20 spelers</p>
                                     </div>
                                 </div>
                                 <i class="fa-solid fa-chevron-right text-cyan-400 text-lg"></i>
                             </div>
                         </button>
 
-                        <!-- Informatieve knop voor meerdere telefoons -->
                         <button onclick="app.openMultiInfo()" class="w-full text-left neon-card rounded-2xl p-4 border border-zinc-800 hover:border-cyan-500/40 transition-all btn-press">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
@@ -501,11 +619,32 @@
 
         function renderSetup() {
             const s = state.settings;
+            const categories = getActiveCategories();
+            const isKids = s.difficulty === 'kids';
+
             container.innerHTML = `
                 <div class="flex flex-col gap-5 pb-6">
                     <div class="text-center">
                         <h2 class="text-2xl font-black text-white">Spel instellen</h2>
-                        <p class="text-sm text-zinc-400">Voeg 3 tot 20 spelers toe en kies je voorkeuren.</p>
+                        <p class="text-sm text-zinc-400">Voeg 3 tot 20 spelers toe en kies het niveau.</p>
+                    </div>
+
+                    <!-- Niveau-keuze (Normaal / Makkelijk (Kids)) -->
+                    <div class="neon-card rounded-3xl p-4 border ${isKids ? 'border-emerald-500/40' : 'border-purple-500/30'} space-y-2.5">
+                        <label class="text-xs font-bold uppercase tracking-wider text-zinc-400 block px-1">Niveau</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="app.setDifficulty('normal')"
+                                class="py-3 px-3 rounded-2xl font-bold text-sm border transition-all btn-press flex items-center justify-center gap-2 ${!isKids ? 'bg-purple-600 border-purple-400 text-white shadow-lg shadow-purple-500/25' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
+                                <span>🔥</span> Normaal
+                            </button>
+                            <button onclick="app.setDifficulty('kids')"
+                                class="py-3 px-3 rounded-2xl font-bold text-sm border transition-all btn-press flex items-center justify-center gap-2 ${isKids ? 'bg-emerald-600 border-emerald-400 text-white shadow-lg shadow-emerald-500/25' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
+                                <span>🧸</span> Makkelijk (Kids)
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 px-1">
+                            ${isKids ? 'Korte, makkelijke woorden met duidelijke plaatjes — ideaal voor jonge kinderen!' : 'De volledige set Nederlandse woorden met bijpassende plaatjes.'}
+                        </p>
                     </div>
 
                     <!-- Spelers -->
@@ -516,7 +655,7 @@
                                 <i class="fa-solid fa-plus mr-1"></i> Toevoegen
                             </button>
                         </div>
-                        <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
                             ${state.players.map((name, idx) => `
                                 <div class="flex items-center gap-2">
                                     <input type="text" value="${escapeHtml(name)}" onchange="app.updatePlayer(${idx}, this.value)"
@@ -553,11 +692,11 @@
 
                         <!-- Categorie -->
                         <div>
-                            <label class="text-xs text-zinc-400 block mb-2">Categorie</label>
+                            <label class="text-xs text-zinc-400 block mb-2">Categorie ${isKids ? '<span class="text-emerald-400">(Kids)</span>' : ''}</label>
                             <div class="grid grid-cols-2 gap-2">
-                                ${CATEGORIES.map(cat => `
+                                ${categories.map(cat => `
                                     <button onclick="app.updateSetting('category', '${cat}')"
-                                        class="py-2 px-3 rounded-xl font-semibold text-xs border text-left truncate transition-all btn-press ${s.category === cat ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
+                                        class="py-2 px-3 rounded-xl font-semibold text-xs border text-left truncate transition-all btn-press ${s.category === cat ? (isKids ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-cyan-500/20 border-cyan-400 text-cyan-300') : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
                                         ${cat}
                                     </button>
                                 `).join('')}
@@ -609,12 +748,14 @@
             container.innerHTML = `
                 <div class="flex-1 flex flex-col justify-between py-2 gap-4">
                     <div class="text-center">
-                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Speler ${g.currentRevealIndex + 1} van ${state.players.length}</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">
+                            Speler ${g.currentRevealIndex + 1} van ${state.players.length} ${state.settings.difficulty === 'kids' ? '• 🧸 Kids' : ''}
+                        </span>
                         <h2 class="text-2xl font-black text-white mt-1">Geef de telefoon aan <span class="text-purple-400">${escapeHtml(playerName)}</span></h2>
                     </div>
 
-                    <!-- 3D Flip Kaart -->
-                    <div class="perspective-1000 w-full max-w-xs mx-auto my-auto h-80 cursor-pointer" onclick="app.toggleCard()">
+                    <!-- 3D Flip Kaart (iets groter zodat emoji + voorleesknop ruim passen) -->
+                    <div class="perspective-1000 w-full max-w-xs mx-auto my-auto h-96 cursor-pointer" onclick="app.toggleCard()">
                         <div class="relative w-full h-full transform-style-3d ${g.cardRevealed ? 'rotate-y-180' : ''}">
                             <!-- Voorkant (Verborgen) -->
                             <div class="absolute inset-0 backface-hidden neon-card rounded-3xl border-2 border-purple-500/50 glow-purple flex flex-col items-center justify-center p-6 text-center">
@@ -626,11 +767,9 @@
                             </div>
 
                             <!-- Achterkant (Onthuld) -->
-                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl border-2 flex flex-col items-center justify-center p-6 text-center ${isImposter ? 'bg-gradient-to-br from-red-950/95 via-zinc-900 to-zinc-950 border-red-500 glow-red' : 'bg-gradient-to-br from-cyan-950/90 via-zinc-900 to-purple-950/90 border-cyan-400 glow-cyan'}">
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl border-2 flex flex-col items-center justify-center p-5 text-center ${isImposter ? 'bg-gradient-to-br from-red-950/95 via-zinc-900 to-zinc-950 border-red-500 glow-red' : 'bg-gradient-to-br from-cyan-950/90 via-zinc-900 to-purple-950/90 border-cyan-400 glow-cyan'}">
                                 ${isImposter ? `
-                                    <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mb-3">
-                                        <i class="fa-solid fa-user-secret text-3xl text-red-400"></i>
-                                    </div>
+                                    <div class="text-6xl mb-2 leading-none select-none" aria-hidden="true">🕵️</div>
                                     <h3 class="text-2xl font-black text-white mb-2">Jij bent de IMPOSTER!</h3>
                                     ${fellowImposters.length > 0 ? `
                                         <div class="bg-red-500/20 border border-red-400/50 rounded-xl px-4 py-2 mb-2 w-full">
@@ -645,14 +784,18 @@
                                         </div>
                                     ` : `<p class="text-xs text-zinc-300">Luister goed naar de hints en bluf je eruit!</p>`}
                                 ` : `
-                                    <div class="w-16 h-16 rounded-full bg-cyan-500/20 flex items-center justify-center mb-3">
-                                        <i class="fa-solid fa-eye text-3xl text-cyan-400"></i>
-                                    </div>
+                                    <div class="text-7xl mb-3 leading-none select-none drop-shadow-lg" aria-hidden="true">${g.icon}</div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-cyan-300 mb-1">${escapeHtml(g.category)}</span>
-                                    <h3 class="text-3xl font-black text-white mb-3 break-words w-full">${escapeHtml(g.word)}</h3>
-                                    <p class="text-xs text-zinc-300">Onthoud het woord en verberg de kaart weer.</p>
+                                    <h3 class="text-3xl font-black text-white mb-2 break-words w-full">${escapeHtml(g.word)}</h3>
                                 `}
-                                <span class="text-[11px] text-zinc-500 mt-5"><i class="fa-solid fa-hand-pointer mr-1"></i> Tik om weer te verbergen</span>
+
+                                <!-- Voorleesknop (voorkomt omdraaien van de kaart via event.stopPropagation()) -->
+                                <button type="button" onclick="app.readRoleAloud(event)"
+                                    class="mt-3 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 border transition-all btn-press ${isImposter ? 'bg-red-500/25 border-red-400/60 text-red-100 hover:bg-red-500/35' : 'bg-cyan-500/25 border-cyan-400/60 text-cyan-100 hover:bg-cyan-500/35'}">
+                                    <i class="fa-solid fa-volume-high"></i> Lees voor
+                                </button>
+
+                                <span class="text-[11px] text-zinc-400 mt-3"><i class="fa-solid fa-hand-pointer mr-1"></i> Tik naast de knop om te verbergen</span>
                             </div>
                         </div>
                     </div>
@@ -672,7 +815,7 @@
                 <div class="flex-1 flex flex-col justify-between py-4 gap-6">
                     <div class="text-center space-y-2">
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                            Categorie: ${escapeHtml(g.category)}
+                            Categorie: ${escapeHtml(g.category)} ${state.settings.difficulty === 'kids' ? '(Kids)' : ''}
                         </span>
                         <h2 class="text-3xl font-black text-white pt-2">Geef jullie hints!</h2>
                         <p class="text-sm text-zinc-400">Leg de telefoon op tafel en praat met elkaar.</p>
@@ -714,6 +857,7 @@
 
         function renderResult() {
             stopTimer();
+            stopSpeaking();
             const g = state.game;
             const imposterNames = g.imposters.map(i => state.players[i]).join(', ');
             const imposterLabel = g.imposters.length > 1 ? 'De Imposters waren' : 'De Imposter was';
@@ -722,7 +866,7 @@
                 <div class="flex-1 flex flex-col justify-between py-4 gap-5">
                     <div class="text-center space-y-2">
                         <div class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl shadow-2xl bg-red-500/20 text-red-400 border border-red-500/40">
-                            <i class="fa-solid fa-user-secret"></i>
+                            🕵️
                         </div>
                         <h2 class="text-3xl font-black text-white">Ronde afgelopen!</h2>
                         <p class="text-sm text-zinc-400">Hadden jullie de juiste persoon door?</p>
@@ -735,7 +879,8 @@
                         </div>
                         <div class="border-t border-zinc-800 pt-4">
                             <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Het geheime woord (${escapeHtml(g.category)})</span>
-                            <div class="text-3xl font-black text-cyan-400 mt-1">${escapeHtml(g.word)}</div>
+                            <div class="text-5xl my-2 leading-none" aria-hidden="true">${g.icon}</div>
+                            <div class="text-3xl font-black text-cyan-400">${escapeHtml(g.word)}</div>
                         </div>
                     </div>
 
@@ -775,6 +920,7 @@
                     "Ja, stoppen",
                     () => {
                         stopTimer();
+                        stopSpeaking();
                         state.screen = 'HOME';
                         render();
                     }
@@ -782,7 +928,13 @@
             },
             goSetup() {
                 stopTimer();
+                stopSpeaking();
                 state.screen = 'SETUP';
+                render();
+            },
+            setDifficulty(level) {
+                state.settings.difficulty = level;
+                state.settings.category = 'Alles / Mix'; // Reset categorie zodat hij altijd geldig is
                 render();
             },
             addPlayer() {
@@ -806,12 +958,14 @@
                 render();
             },
             startGame() {
-                const { word, category } = pickRandomWord(state.settings.category);
+                stopSpeaking();
+                const { word, icon, category } = pickRandomWord(state.settings.category);
                 const imposters = pickImposters(state.players.length, state.settings.imposterCount);
                 const starterIndex = Math.floor(Math.random() * state.players.length);
 
                 state.game = {
                     word,
+                    icon,
                     category,
                     imposters,
                     starterIndex,
@@ -826,11 +980,36 @@
             },
             toggleCard() {
                 if (!state.game) return;
+                stopSpeaking();
                 state.game.cardRevealed = !state.game.cardRevealed;
                 if (state.game.cardRevealed) state.game.hasBeenSeen = true;
                 render();
             },
+            readRoleAloud(event) {
+                if (event && event.stopPropagation) {
+                    event.stopPropagation();
+                }
+                const g = state.game;
+                if (!g) return;
+                const isImposter = g.imposters.includes(g.currentRevealIndex);
+                if (isImposter) {
+                    const fellowImposters = g.imposters
+                        .filter(idx => idx !== g.currentRevealIndex)
+                        .map(idx => state.players[idx]);
+                    let sentence = "Jij bent de Imposter.";
+                    if (fellowImposters.length > 0) {
+                        sentence += ` Je mede-imposter is ${fellowImposters.join(' en ')}.`;
+                    }
+                    if (state.settings.showHintToImposter) {
+                        sentence += ` De categorie is ${g.category}.`;
+                    }
+                    speakText(sentence);
+                } else {
+                    speakText(`Het geheime woord is: ${g.word}`);
+                }
+            },
             nextReveal() {
+                stopSpeaking();
                 const g = state.game;
                 if (!g || !g.hasBeenSeen) return;
                 if (g.currentRevealIndex < state.players.length - 1) {
@@ -841,7 +1020,7 @@
                 } else {
                     state.screen = 'PLAYING';
                     render();
-                    this.toggleTimer(); // Start timer direct bij aanvang van de ronde
+                    this.toggleTimer();
                 }
             },
             toggleTimer() {
